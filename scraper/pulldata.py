@@ -97,6 +97,8 @@ def getSubjects(session):
                 if t[0] == target_override:
                     matched_term = t
                     break
+            if not matched_term:
+                raise SystemExit(f"TARGET_TERM {target_override} is not on SUIS. Latest terms: {terms[:4]}")
 
         if not matched_term:
             # Sabanci University Academic Calendar ->
